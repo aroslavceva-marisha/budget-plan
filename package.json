@@ -1,0 +1,17 @@
+{
+  "name": "budget-plan",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plan context window token budgets from an INI file.",
+  "author": "Cole Walsh",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/cli.ts && node --experimental-strip-types --check src/planner.ts && node --experimental-strip-types --check src/format.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "plan": "node --experimental-strip-types src/cli.ts"
+  }
+}
