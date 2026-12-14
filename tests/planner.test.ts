@@ -45,6 +45,18 @@ test('keeps all requests when they fit', () => {
   assert.equal(result.overflow, 0);
 });
 
+test('keeps file order for equal priorities', () => {
+  const sections = parsePlan(`[first]
+tokens = 10
+priority = 2
+[second]
+tokens = 10
+priority = 2
+`);
+  const result = planBudget(sections, 10);
+  assert.deepEqual(result.sections.map((s) => s.allocated), [10, 0]);
+});
+
 test('formats a compact table', () => {
   const result = planBudget(parsePlan(SAMPLE), 250);
   const text = formatPlan(result);
